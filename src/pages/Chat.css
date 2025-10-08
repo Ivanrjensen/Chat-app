@@ -1,7 +1,18 @@
-.chat-container {
-  height: calc(100vh - 64px);
+/* Wrapper – centrerar chat-innehållet på sidan */
+.chat-root {
+  height: 100%;
 }
 
+.chat-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+  height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
 .chat-header {
   display: flex;
   justify-content: space-between;
@@ -9,89 +20,59 @@
   margin-bottom: 12px;
 }
 
-.chat-user {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.chat-user-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-}
-
+/* Meddelandelista */
 .chat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
   overflow-y: auto;
-  height: 70%;
-  padding-right: 6px;
-  display: grid;
-  gap: 10px;
-}
-
-.chat-row {
   display: flex;
-}
-
-.chat-row.mine {
-  justify-content: flex-end;
-}
-
-.chat-row.other {
-  justify-content: flex-start;
-}
-
-.chat-bubble-wrap {
-  max-width: 70%;
-}
-
-.chat-bubble {
-  display: flex;
+  flex-direction: column;
   gap: 8px;
-  align-items: flex-start;
 }
 
-.chat-bubble.mine {
-  flex-direction: row-reverse;
+/* Bubbles vänster/höger */
+.msg {
+  display: flex;
+  align-items: flex-end;
 }
 
-.chat-bubble.other {
-  flex-direction: row;
+.msg.other { justify-content: flex-start; }
+.msg.mine { justify-content: flex-end; }
+
+.bubble {
+  max-width: min(70ch, 85%);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #121826;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+  line-height: 1.35;
 }
 
-.chat-bubble-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  margin-top: 4px;
-}
+.msg.mine .bubble { background: #0d2533; border-color: #123146; }
 
-.chat-bubble-box {
-  border: 1px solid #1f2937;
-  padding: 12px;
-  border-radius: 12px;
-}
-
-.chat-bubble-box.mine {
-  background: rgba(34, 211, 238, 0.15);
-}
-
-.chat-bubble-box.other {
-  background: rgba(148, 163, 184, 0.12);
-}
-
-.chat-bubble-user {
-  font-size: 12px;
+.delete {
+  margin-left: 8px;
+  border: none;
+  background: transparent;
   color: var(--muted);
-  margin-bottom: 2px;
+  cursor: pointer;
 }
+.delete:hover { color: #ff9aa2; }
 
-.chat-input-row {
+/* Inputraden */
+.chat-input {
   display: flex;
   gap: 8px;
   margin-top: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
 }
 
-.chat-text {
-  white-space: pre-wrap;
+.chat-input input {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 10px;
 }

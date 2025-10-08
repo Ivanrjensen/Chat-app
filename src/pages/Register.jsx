@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { registerUser } from "../lib/api";
+import { registerUser, extractApiError } from "../lib/api";
 import "./Register.css";
 
 export default function Register() {
@@ -21,75 +21,62 @@ export default function Register() {
     setError("");
     setOk("");
     try {
-      await registerUser({
-        username: form.username.trim(),
-        email: form.email.trim(),
-        password: form.password,
-        avatar: form.avatar?.trim() || "https://i.pravatar.cc/200",
-      });
-      setOk("Konto skapat! Du skickas till inloggningen...");
-      setTimeout(() => nav("/login", { replace: true }), 900);
+      await registerUser(form);
+      setOk("Registrering lyckades! Du skickas till login…");
+      setTimeout(() => nav("/login", { replace: true }), 800);
     } catch (err) {
-      const msg = err?.message || "Något gick fel.";
-      setError(
-        msg.includes("Username") || msg.includes("exists")
-          ? "Username or email already exists"
-          : msg
-      );
+      setError(extractApiError(err)); // Visar API-fel: "Username or email already exists"
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="card register-card">
-      <h1>Skapa konto</h1>
-      <p style={{ color: "var(--muted)" }}>
-        Registrera dig för att börja chatta.
-      </p>
+    <div className="register-wrap">
+      <div className="register-card">
+        <h1>Registrera</h1>
+        <p className="register-sub">Skapa ett konto för att börja chatta.</p>
 
-      {/* ✨ Uppdaterad rad här */}
-      <form className="register-form" onSubmit={onSubmit}>
-        <input
-          className="input"
-          placeholder="Användarnamn"
-          value={form.username}
-          onChange={(e) => setForm({ ...form, username: e.target.value })}
-          required
-        />
-        <input
-          className="input"
-          placeholder="E-post"
-          type="email"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          required
-        />
-        <input
-          className="input"
-          placeholder="Lösenord"
-          type="password"
-          value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })}
-          required
-        />
-        <input
-          className="input"
-          placeholder="Avatar URL (valfritt)"
-          value={form.avatar}
-          onChange={(e) => setForm({ ...form, avatar: e.target.value })}
-        />
-        <button className="btn btn-primary" disabled={loading}>
-          {loading ? "Skapar..." : "Registrera"}
-        </button>
-      </form>
+        <form className="register-form" onSubmit={onSubmit}>
+          <input
+            className="input"
+            placeholder="Användarnamn"
+            value={form.username}
+            onChange={(e) => setForm({ ...form, username: e.target.value })}
+          />
+          <input
+            className="input"
+            placeholder="E-post"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+          />
+          <input
+            className="input"
+            type="password"
+            placeholder="Lösenord"
+            value={form.password}
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
+          />
+          <input
+            className="input"
+            placeholder="Avatar URL (valfritt)"
+            value={form.avatar}
+            onChange={(e) => setForm({ ...form, avatar: e.target.value })}
+          />
+          <button className="btn" disabled={loading}>
+            {loading ? "Skapar konto..." : "Registrera"}
+          </button>
+        </form>
 
-      {error && <p style={{ color: "#ff7171", marginTop: 12 }}>{error}</p>}
-      {ok && <p style={{ color: "#25d366", marginTop: 12 }}>{ok}</p>}
+        {error && (
+          <p style={{ color: "#ff7171", marginTop: "12px" }}>{error}</p>
+        )}
+        {ok && <p style={{ color: "#25d366", marginTop: "12px" }}>{ok}</p>}
 
-      <p style={{ marginTop: 16 }}>
-        Har du konto? <Link to="/login">Logga in</Link>
-      </p>
+        <p style={{ marginTop: "16px" }}>
+          Har du konto? <Link to="/login">Logga in</Link>
+        </p>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-.register-card {
+/* .register-card {
   max-width: 440px;
   margin: 80px auto;
   text-align: left;
@@ -19,4 +19,33 @@
 
 .register-form button {
   margin-top: 12px;
+} */
+
+/* Register.css — utan composes, funkar globalt */
+
+.register-wrap {
+  max-width: 520px;
+  margin: 80px auto;
+  padding: 0 16px;
 }
+
+.register-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 40px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+.register-card h1 { margin-bottom: 6px; }
+.register-sub { color: var(--muted); margin: 0; }
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.register-form .input { width: 100%; }
+.register-form .btn { margin-top: 8px; }

@@ -17,19 +17,24 @@ export default function SideNav() {
       <div className="sidenav-user">
         <img
           className="sidenav-avatar"
-          src={auth?.user?.avatar || "https://i.pravatar.cc/200"}
+          src={auth?.user?.avatar || "https://i.pravatar.cc/96"}
           alt="avatar"
+          width="48"
+          height="48"
         />
-        <div>
+        <div className="sidenav-userinfo">
           <div className="sidenav-username">
             {auth?.user?.username || "Användare"}
           </div>
-          <div className="sidenav-email">{auth?.user?.email}</div>
+          <div className="sidenav-email">
+            {auth?.user?.email || ""}
+          </div>
         </div>
       </div>
 
       <div className="sidenav-spacer" />
-      <button className="btn" onClick={logout}>
+
+      <button className="btn btn-secondary" onClick={logout}>
         Logga ut
       </button>
     </div>

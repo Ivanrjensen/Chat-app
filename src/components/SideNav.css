@@ -1,4 +1,4 @@
-.sidenav-root {
+/* .sidenav-root {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -31,4 +31,36 @@
 
 .sidenav-spacer {
   flex: 1;
+} */
+.sidenav-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  background: #0b1220;
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  width: 240px;
 }
+
+.sidenav-user {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sidenav-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.sidenav-userinfo { display: flex; flex-direction: column; }
+.sidenav-username { font-weight: 600; }
+.sidenav-email { color: var(--muted); font-size: 12px; }
+
+.sidenav-spacer { flex: 1; }
+
+.sidenav-root .btn { width: 100%; }

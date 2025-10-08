@@ -23,10 +23,12 @@ export function decodeToken(token) {
     return null;
   }
 }
-
 export function isTokenValid(token) {
   const decoded = decodeToken(token);
   if (!decoded) return false;
   const now = Math.floor(Date.now() / 1000);
   return decoded.exp ? decoded.exp > now : true;
+}
+export function isLoggedIn() {
+  return !!loadAuth()?.token;
 }
