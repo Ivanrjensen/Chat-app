@@ -17,8 +17,9 @@ export default function Login() {
     try {
       const res = await loginUser(form);
       let { token, user } = res || {};
+
       if (!user && token) {
-        const decoded = decodeToken(token);
+        const decoded = decodeToken(token) || {};
         user = {
           id: decoded?.sub,
           username: decoded?.username,
@@ -26,12 +27,13 @@ export default function Login() {
           avatar: decoded?.avatar,
         };
       }
-      if (!token || !user)
-        throw new Error("Login-svar saknar token/användare");
+
+      if (!token || !user) throw new Error("Login-svar saknar token/användare");
+
       saveAuth({ token, user });
       nav("/chat", { replace: true });
     } catch (err) {
-      setError(extractApiError(err)); // Visar "Invalid credentials"
+      setError(extractApiError(err));
     } finally {
       setLoading(false);
     }
@@ -62,11 +64,9 @@ export default function Login() {
           </button>
         </form>
 
-        {error && (
-          <p style={{ color: "#ff7171", marginTop: "12px" }}>{error}</p>
-        )}
+        {error && <p style={{ color: "#ff7171", marginTop: 12 }}>{error}</p>}
 
-        <p style={{ marginTop: "16px" }}>
+        <p style={{ marginTop: 16 }}>
           Ny här? <Link to="/register">Skapa konto</Link>
         </p>
       </div>

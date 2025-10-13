@@ -25,7 +25,7 @@ export default function Register() {
       setOk("Registrering lyckades! Du skickas till login…");
       setTimeout(() => nav("/login", { replace: true }), 800);
     } catch (err) {
-      setError(extractApiError(err)); // Visar API-fel: "Username or email already exists"
+      setError(extractApiError(err));
     } finally {
       setLoading(false);
     }
@@ -68,12 +68,10 @@ export default function Register() {
           </button>
         </form>
 
-        {error && (
-          <p style={{ color: "#ff7171", marginTop: "12px" }}>{error}</p>
-        )}
-        {ok && <p style={{ color: "#25d366", marginTop: "12px" }}>{ok}</p>}
+        {error && <p style={{ color: "#ff7171", marginTop: 12 }}>{error}</p>}
+        {ok && <p style={{ color: "#25d366", marginTop: 12 }}>{ok}</p>}
 
-        <p style={{ marginTop: "16px" }}>
+        <p style={{ marginTop: 16 }}>
           Har du konto? <Link to="/login">Logga in</Link>
         </p>
       </div>

@@ -1,4 +1,3 @@
-/* Wrapper – centrerar chat-innehållet på sidan */
 .chat-root {
   height: 100%;
 }
@@ -12,7 +11,6 @@
   flex-direction: column;
 }
 
-/* Header */
 .chat-header {
   display: flex;
   justify-content: space-between;
@@ -20,7 +18,6 @@
   margin-bottom: 12px;
 }
 
-/* Meddelandelista */
 .chat-list {
   list-style: none;
   margin: 0;
@@ -29,17 +26,21 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  scroll-behavior: smooth;
 }
 
-/* Bubbles vänster/höger */
 .msg {
   display: flex;
   align-items: flex-end;
+  animation: bubbleIn 0.12s ease;
 }
-
-.msg.other { justify-content: flex-start; }
-.msg.mine { justify-content: flex-end; }
+.msg.other {
+  justify-content: flex-start;
+}
+.msg.mine {
+  justify-content: flex-end;
+}
 
 .bubble {
   max-width: min(70ch, 85%);
@@ -47,11 +48,18 @@
   border-radius: 14px;
   background: #121826;
   border: 1px solid var(--border);
-  box-shadow: 0 2px 10px rgba(0,0,0,.18);
-  line-height: 1.35;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  hyphens: auto;
+  font-size: 15px;
 }
 
-.msg.mine .bubble { background: #0d2533; border-color: #123146; }
+.msg.mine .bubble {
+  background: #0d2533;
+  border-color: #123146;
+}
 
 .delete {
   margin-left: 8px;
@@ -59,10 +67,19 @@
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
 }
-.delete:hover { color: #ff9aa2; }
+.delete:hover {
+  color: #ff9aa2;
+  background: rgba(255, 154, 162, 0.06);
+}
 
-/* Inputraden */
+.delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .chat-input {
   display: flex;
   gap: 8px;
@@ -73,6 +90,55 @@
 
 .chat-input input {
   flex: 1;
-  min-height: 40px;
+  min-height: 44px;
   border-radius: 10px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.chat-empty {
+  margin-top: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.chat-list::-webkit-scrollbar {
+  height: 12px;
+  width: 10px;
+}
+.chat-list::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 8px;
+}
+
+@keyframes bubbleIn {
+  from {
+    transform: translateY(2px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .chat-container {
+    padding: 12px;
+  }
+  .bubble {
+    max-width: 92%;
+    font-size: 14.5px;
+  }
+  .chat-input {
+    gap: 6px;
+  }
+  .chat-input input {
+    min-height: 42px;
+  }
 }
