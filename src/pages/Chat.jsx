@@ -92,7 +92,7 @@ export default function Chat() {
 
   async function remove(id, msg) {
     if (!isMine(msg, me)) return;
-    if (!id) return;
+    if (!id || id === "__demo__") return;
     if (deletingIds.has(id)) return;
 
     setDeletingIds((prev) => new Set(prev).add(id));
@@ -104,7 +104,6 @@ export default function Chat() {
       await deleteMessage(id);
     } catch (err) {
       const status = err?.response?.status;
-
       if (status !== 404 && status !== 410) {
         setErrMsg(
           err?.response?.data?.message ||
@@ -122,31 +121,38 @@ export default function Chat() {
     }
   }
 
+  const needsDemo =
+    messages.length === 0 || messages.every((m) => isMine(m, me));
+
+  const demoMsg = {
+    id: "__demo__",
+    text: "Tjena! jag är inte riktig.",
+    user: { id: "demo-user", username: "Klasskompis" },
+    _demo: true,
+  };
+
+  const displayMessages = needsDemo ? [demoMsg, ...messages] : messages;
+
   return (
     <div className="chat-root">
       <div className="chat-container">
-        {/* Header */}
         <div className="chat-header">
-          <h2>Chat</h2>
-          <div className="text-muted">
-            Inloggad som <strong>{username}</strong>
-          </div>
+          <h2>Chatta</h2>
         </div>
 
-        {/* Felrad */}
         {errMsg && (
           <p style={{ color: "#ff7171", margin: "8px 0" }}>{errMsg}</p>
         )}
 
-        {/* Lista / tomt läge */}
-        {messages.length === 0 ? (
-          <div className="card chat-empty">
-            Inga meddelanden än. Skriv ditt första meddelande här nedanför 👇
-          </div>
+        {displayMessages.length === 0 ? (
+          <div className="card chat-empty">Skriv här!</div>
         ) : (
           <ul className="chat-list" ref={listRef}>
-            {messages.map((m) => {
+            {displayMessages.map((m) => {
               const mine = isMine(m, me);
+              const author =
+                m.user?.username || m.username || m.user?.email || null;
+
               return (
                 <li
                   key={m.id ?? `${m.text}-${Math.random()}`}
@@ -158,15 +164,27 @@ export default function Chat() {
                       __html: DOMPurify.sanitize(m.text ?? ""),
                     }}
                   />
-                  {mine && (
+
+                  {!mine && author && (
+                    <div
+                      className="text-muted"
+                      style={{ fontSize: 12, marginTop: 2, textAlign: "left" }}
+                    >
+                      {author}
+                      {m._demo ? " • (demo)" : ""}
+                    </div>
+                  )}
+
+                  {mine && !m._demo && (
                     <button
                       className="delete"
                       title="Ta bort meddelande"
                       aria-label="Ta bort meddelande"
                       onClick={() => remove(m.id, m)}
                       disabled={deletingIds.has(m.id)}
+                      type="button"
                     >
-                      🗑
+                      X
                     </button>
                   )}
                 </li>
@@ -175,13 +193,16 @@ export default function Chat() {
           </ul>
         )}
 
-        {/* Input */}
         <form className="chat-input" onSubmit={send}>
           <input
+            id="message"
+            name="message"
             className="input"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Skriv ett meddelande…"
+            autoComplete="off"
+            aria-label="Skriv ett meddelande"
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) send(e);
             }}

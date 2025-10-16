@@ -43,7 +43,7 @@ export default function Login() {
     <div className="login-wrap">
       <div className="login-card">
         <h1>Logga in</h1>
-        <p className="login-sub">Välkommen tillbaka 👋</p>
+        <p className="login-sub">Välkommen</p>
 
         <form className="login-form" onSubmit={onSubmit}>
           <input

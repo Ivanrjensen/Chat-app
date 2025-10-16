@@ -12,7 +12,6 @@ const api = axios.create({
 
 export async function getCsrfToken() {
   const { data } = await api.patch("/csrf");
-
   return data?.csrfToken;
 }
 
@@ -53,21 +52,64 @@ export async function loginUser({ username, password }) {
   return data;
 }
 
+let resolvedMessagesGetter = null;
+
+async function tryGet(url, params) {
+  try {
+    const { data } = await api.get(url, { params });
+
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data?.data)) return data.data;
+    return data;
+  } catch (e) {
+    throw e;
+  }
+}
+
+async function detectMessagesGetter() {
+  const candidates = [
+    async (params) => await tryGet("/messages", params),
+    async (params) =>
+      await tryGet("/messages", { all: true, ...(params || {}) }),
+    async (params) => await tryGet("/messages/public", params),
+    async (params) => await tryGet("/messages/all", params),
+  ];
+
+  for (const fn of candidates) {
+    try {
+      await fn({});
+      return fn;
+    } catch {}
+  }
+
+  return async (params) => await tryGet("/messages", params);
+}
+
 export async function fetchMessages(params) {
-  const { data } = await api.get("/messages", { params });
-  return data;
+  if (!resolvedMessagesGetter) {
+    resolvedMessagesGetter = await detectMessagesGetter();
+  }
+
+  const arr = await resolvedMessagesGetter(params);
+
+  return Array.isArray(arr) ? arr : arr?.data ?? [];
 }
 
 export async function createMessage(body) {
   const csrfToken = await getCsrfToken();
-  const { data } = await api.post("/messages", { ...body, csrfToken });
+  const { data } = await api.post("/messages", {
+    ...body,
+    csrfToken,
+    scope: "public",
+  });
   return data;
 }
 
 export async function deleteMessage(id) {
   const csrfToken = await getCsrfToken();
-
-  const { data } = await api.delete(`/messages/${id}`, { data: { csrfToken } });
+  const { data } = await api.delete(`/messages/${id}`, {
+    data: { csrfToken },
+  });
   return data;
 }
 
